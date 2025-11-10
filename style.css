@@ -1,0 +1,207 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f4f4;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    height: auto;
+    display: block;
+}
+.header{
+    width: 100%;
+    background: #555;
+    position: absolute;
+    top: 0;
+    height: 10vh;
+}
+.card-item-individual{
+    background: #fff;
+    border-radius: 10px;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+/*configura a imagem dentro dos cards*/
+.card-item-individual img{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px 0;
+}
+.card .card-item-individual {
+    background: #fff;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.card-item-individual:hover {
+    transform: scale(1.02);
+    margin: 10px 0;
+}
+.card-item-individual h2{
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+.card-item-individual p{
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.price{
+    font-weight: bold;
+    color: #27ae60;
+    margin: 5px;
+}
+.rating{
+    font-weight: bold;
+    color: #f39c12;
+}
+.icon{
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin: 20px;
+}
+.cart-icon-container{
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: white;
+}
+.cart-badge{
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #f00;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+}
+.text-cart{
+    text-align: center;
+    font-weight: bold;
+    color: #f00;
+}
+.material-symbols-outlined{
+    position: absolute;
+    top: 5px;
+}
+
+/*estilo para o modal*/
+.modal{
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.modal-content{
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.close-btn{
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-btn:hover,.close-btn:focus{
+    color: #000;
+}
+.cart-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dotted #ccc;
+}
+.item-controls button {
+    background: none;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    margin: 0 5px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    width: 100%;
+}
+.btn-checkout {
+    background: #007bff;
+    margin-top: 20px;
+    width: 100%;
+}
+.btn-checkout:hover{
+    background: #0056b3;
+}
+.btn-comprar{
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0,2s;
+}
+.btn-comprar:hover{
+    background: #279155;
+}
+.cart-total-info{
+    text-align: right;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 2px solid #555;
+    font-size: 1.1rem;
+}
+/*faz com que os cards sejam flexiveis*/
+#produto-card{
+    display: flex;
+    flex-wrap: wrap;/*quebra de linha*/
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10vh;
+    padding: 20px;
+    height: auto !important;
+}
+
+
+
+.footer{
+    display: flex;
+    width: 100%;
+    height: 10vh;
+    background: #555;
+    position: end;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}

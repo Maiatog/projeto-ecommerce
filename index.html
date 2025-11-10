@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <span class="material-symbols-outlined icon">home</span>
+        <div class="cart-icon-container" id="open-cart-btn">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span id="cart-count" class="cart-badge">0</span>
+        </div>
+    </header>
+    <section class="card-container" id="produto-card">
+    </section>
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Seu Carrinho</h3>
+            <div id="cart-items-list" class="cart-items-list">
+                <p>O carrinho está vazio.</p>
+            </div>
+            <div class="cart-total-info">
+                <strong>Total: R$</strong><span id="cart-total">0.00</span>
+            </div>
+            <button id="checkout-btn" class="btn-checkout">Finalizar Compra</button>
+            <div id="qr-code-area" style="display: none; margin-top: 20px;">
+                <h4>Escaneia para Pagar (Simulação PIX)</h4>
+                <p>Código de Pagamento: ABC123XYZ</p>
+            </div>
+        </div>
+    </div> 
+    <footer class="footer">
+        <p>Todos direitos reservados</p>
+    </footer>
+    <script src="script.js"></script>   
+</body>
+</html>

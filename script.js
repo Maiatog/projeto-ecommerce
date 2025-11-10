@@ -1,0 +1,236 @@
+// variavel para armazenar os itens do carrinho
+let carrinho = [];
+
+// variaveis dos elementos que serao manipulados
+const cartModal = document.getElementById('cart-modal');
+const openCartBtn = document.getElementById('open-cart-btn');
+const closeCartBtn = document.querySelector('.close-btn');
+const cartItemsList = document.getElementById('cart-items-list');
+const cartTotalSpan = document.getElementById('cart-total');
+const cartCountSpan = document.getElementById('cart-count');
+const checkoutBtn = document.getElementById('checkout-btn');
+const qrCodeArea = document.getElementById('qr-code-area');
+
+// --- funcoes do carrinho ---
+
+/**
+ * atualiza o HTML do carrinho e o total.
+ */
+function updateCartUI() {
+    let total = 0;
+    let totalItens = 0;
+    cartItemsList.innerHTML = ''; // limpa a lista para recriar
+
+    if (carrinho.length === 0) {
+        cartItemsList.innerHTML = '<p class="text-cart">O carrinho está vazio.</p>';
+        checkoutBtn.style.display = 'none'; // esconde o botão se vazio
+    } else {
+        checkoutBtn.style.display = 'block'; // mostra o botão se tiver itens
+        
+        carrinho.forEach(item => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+            totalItens += item.quantity;
+
+            // monta o HTML para cada item do carrinho
+            const itemHTML = `
+                <div class="cart-item" data-id="${item.id}">
+                    <span>${item.title}</span>
+                    <div class="item-controls">
+                        <button class="btn-remove-one" data-id="${item.id}">-</button>
+                        <span class="item-quantity">${item.quantity}</span>
+                        <button class="btn-add-one" data-id="${item.id}">+</button>
+                        <span>R$ ${(subtotal).toFixed(2)}</span>
+                        <button class="btn-remove-full" data-id="${item.id}" style="color: red; margin-left: 10px;">X</button>
+                    </div>
+                </div>
+            `;
+            cartItemsList.innerHTML += itemHTML;
+        });
+    }
+
+    // atualiza o total e o contador no header
+    cartTotalSpan.textContent = total.toFixed(2);
+    cartCountSpan.textContent = totalItens;
+    
+    // adiciona os event listeners aos novos botões de controle
+    setupCartControls();
+}
+
+/**
+ * adiciona um produto ao carrinho.
+ * @param {Object} product - Objeto com id, title, price.
+ */
+function addItemToCart(product) {
+    const existingItem = carrinho.find(item => item.id === product.id);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        carrinho.push({ ...product, quantity: 1 });
+    }
+    
+    updateCartUI();
+    console.log("Item adicionado. Novo carrinho:", carrinho);
+}
+
+/**
+ * Configura os listeners para os botoes do modal (adicionar/remover)
+ */
+function setupCartControls() {
+    // adicionar um item
+    document.querySelectorAll('.btn-add-one').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            const item = carrinho.find(i => i.id === id);
+            if (item) item.quantity += 1;
+            updateCartUI();
+        });
+    });
+
+    // remover uma unidade do item
+    document.querySelectorAll('.btn-remove-one').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            const itemIndex = carrinho.findIndex(i => i.id === id);
+            
+            if (itemIndex > -1) {
+                if (carrinho[itemIndex].quantity > 1) {
+                    carrinho[itemIndex].quantity -= 1;
+                } else {
+                    // remove o item do array se a quantidade for 1
+                    carrinho.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        });
+    });
+
+    // remover item completo (botão 'X')
+    document.querySelectorAll('.btn-remove-full').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            carrinho = carrinho.filter(item => item.id !== id);
+            updateCartUI();
+        });
+    });
+}
+
+// --- funcoes da vitrine e api ---
+
+/**
+ * Configura os listeners para os botoes Comprar (apos os cards serem criados).
+ */
+function setupProductControls(produtos) {
+    document.querySelectorAll('.btn-comprar').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            const produtoData = produtos.find(p => p.id === id);
+            
+            if (produtoData) {
+                // prepara o objeto do produto com as propriedades necessarias
+                const productToAdd = {
+                    id: produtoData.id,
+                    title: produtoData.title,
+                    price: produtoData.price
+                };
+                addItemToCart(productToAdd);
+            }
+        });
+    });
+}
+
+/**
+ * REESTRUTURACAO: busca os dados da API e monta os cards.
+ */
+function fetchAndRenderProducts() {
+    const container = document.getElementById("produto-card");
+    if (!container) return; 
+
+    // Mensagem de carregamento inicial
+    container.innerHTML = '<p style="width: 100%; text-align: center;">Carregando produtos...</p>';
+    
+    fetch("https://dummyjson.com/products")
+        .then(res => res.json())
+        .then(data => {
+            const produtos = data.products;
+            let allCardsHTML = '';
+            const maxCards = 30;
+            const totalProdutosParaExibir = Math.min(produtos.length, maxCards);
+
+            for (let i = 0; i < totalProdutosParaExibir; i++) {
+                const produto = produtos[i];
+                
+                // Usa toFixed(2) para formatar o preço
+                const precoFormatado = produto.price ? produto.price.toFixed(2) : '0.00';
+                
+                // Monta o HTML do card.
+                allCardsHTML += `
+                    <div class="card-item-individual">
+                        <img src="${produto.thumbnail}" alt="${produto.title}">
+                        <h2>${produto.title}</h2>
+                        <p>${produto.description.substring(0, 50)}...</p>
+                        <div class="price">Preço: R$ ${precoFormatado}</div>
+                        <div class="rating">Ranking: ${produto.rating}</div>
+                        <button class="btn-comprar" data-id="${produto.id}" data-title="${produto.title}" data-price="${produto.price}">Comprar</button>
+                    </div>`;
+            }
+            
+            container.innerHTML = allCardsHTML;
+            
+            // depois de criar todos os cards, configura os botoes de compra
+            setupProductControls(produtos);
+        })
+        /* Tratamento de execoes */
+        .catch(error => {
+            console.error("Erro ao carregar produtos:", error);
+            container.innerHTML = '<p style="width: 100%; text-align: center; color: red;">Erro ao carregar produtos da loja.</p>';
+        });
+}
+
+// --- CONTROLES DE MODAL E CHECKOUT ---
+
+// Abrir Modal
+openCartBtn.addEventListener('click', () => {
+    qrCodeArea.style.display = 'none'; // Esconde o QR code ao abrir
+    cartModal.style.display = 'block';
+});
+
+// Fechar Modal
+closeCartBtn.addEventListener('click', () => {
+    cartModal.style.display = 'none';
+});
+
+// Fechar Modal ao clicar fora
+window.addEventListener('click', (e) => {
+    if (e.target === cartModal) {
+        cartModal.style.display = 'none';
+    }
+});
+
+// Finalizar Compra (Gera QR Code Simulado)
+checkoutBtn.addEventListener('click', () => {
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+    
+    // Simula a geração do QR Code
+    alert();
+        
+    // Limpar o carrinho após 5 segundos para simular a conclusão da compra
+    setTimeout(() => {
+        alert("Pagamento simulado concluído! Carrinho esvaziado.");
+        carrinho = []; // Esvazia o carrinho
+        qrCodeArea.style.display = 'none'; // Esconde o QR Code
+        cartModal.style.display = 'none'; // Fecha o modal
+        updateCartUI();
+    }, 5000); 
+});
+
+
+// --- INICIALIZAÇÃO ---
+document.addEventListener('DOMContentLoaded', () => {
+    fetchAndRenderProducts(); // Carrega os produtos da API
+    updateCartUI(); // Inicializa o contador do carrinho
+});
