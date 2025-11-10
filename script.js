@@ -10,6 +10,7 @@ const cartTotalSpan = document.getElementById('cart-total');
 const cartCountSpan = document.getElementById('cart-count');
 const checkoutBtn = document.getElementById('checkout-btn');
 const qrCodeArea = document.getElementById('qr-code-area');
+const closeQrBtn = document.getElementById('close-qr-btn');
 
 // --- funcoes do carrinho ---
 
@@ -22,7 +23,7 @@ function updateCartUI() {
     cartItemsList.innerHTML = ''; // limpa a lista para recriar
 
     if (carrinho.length === 0) {
-        cartItemsList.innerHTML = '<p class="text-cart">O carrinho está vazio.</p>';
+        cartItemsList.innerHTML = '<p class="text-cart" style="text-align:center; color:red; font-weight:bold;">O carrinho está vazio.</p>';
         checkoutBtn.style.display = 'none'; // esconde o botão se vazio
     } else {
         checkoutBtn.style.display = 'block'; // mostra o botão se tiver itens
@@ -35,12 +36,13 @@ function updateCartUI() {
             // monta o HTML para cada item do carrinho
             const itemHTML = `
                 <div class="cart-item" data-id="${item.id}">
-                    <span>${item.title}</span>
+                    <img src="${item.thumbnail}" alt="${item.title}" style="width: 50px; height: 50px; object-fit: cover; margin-right: 10px; border-radius: 4px;">
+                    <span style="flex-grow: 1;">${item.title}</span>
                     <div class="item-controls">
                         <button class="btn-remove-one" data-id="${item.id}">-</button>
                         <span class="item-quantity">${item.quantity}</span>
                         <button class="btn-add-one" data-id="${item.id}">+</button>
-                        <span>R$ ${(subtotal).toFixed(2)}</span>
+                        <span style="min-width: 60px; text-align: right;">R$ ${(subtotal).toFixed(2)}</span>
                         <button class="btn-remove-full" data-id="${item.id}" style="color: red; margin-left: 10px;">X</button>
                     </div>
                 </div>
@@ -132,7 +134,8 @@ function setupProductControls(produtos) {
                 const productToAdd = {
                     id: produtoData.id,
                     title: produtoData.title,
-                    price: produtoData.price
+                    price: produtoData.price,
+                    thumbnail: produtoData.thumbnail
                 };
                 addItemToCart(productToAdd);
             }
@@ -169,10 +172,10 @@ function fetchAndRenderProducts() {
                     <div class="card-item-individual">
                         <img src="${produto.thumbnail}" alt="${produto.title}">
                         <h2>${produto.title}</h2>
-                        <p>${produto.description.substring(0, 50)}...</p>
+                        <p>${produto.description}</p>
                         <div class="price">Preço: R$ ${precoFormatado}</div>
                         <div class="rating">Ranking: ${produto.rating}</div>
-                        <button class="btn-comprar" data-id="${produto.id}" data-title="${produto.title}" data-price="${produto.price}">Comprar</button>
+                        <button class="btn-comprar" data-id="${produto.id}" data-title="${produto.title}" data-price="${produto.price}" data-thumbnail="${produto.thumbnail}">Comprar</button>
                     </div>`;
             }
             
@@ -207,7 +210,10 @@ window.addEventListener('click', (e) => {
         cartModal.style.display = 'none';
     }
 });
-
+//Fechar qr code
+closeQrBtn.addEventListener('click',()=>{
+    qrCodeArea.style.display = 'none';
+})
 // Finalizar Compra (Gera QR Code Simulado)
 checkoutBtn.addEventListener('click', () => {
     if (carrinho.length === 0) {
@@ -216,7 +222,11 @@ checkoutBtn.addEventListener('click', () => {
     }
     
     // Simula a geração do QR Code
-    alert();
+    qrCodeArea.style.display = 'block';
+    alert(`Simulando pagamento de R$ ${cartTotalSpan.textContent}...`);
+
+    //Desabilita o botao de chechout para evitar cliques duplos
+    checkoutBtn.disabled = true;
         
     // Limpar o carrinho após 5 segundos para simular a conclusão da compra
     setTimeout(() => {
@@ -225,6 +235,7 @@ checkoutBtn.addEventListener('click', () => {
         qrCodeArea.style.display = 'none'; // Esconde o QR Code
         cartModal.style.display = 'none'; // Fecha o modal
         updateCartUI();
+        checkoutBtn.disabled = false;
     }, 5000); 
 });
 
