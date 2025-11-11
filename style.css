@@ -22,19 +22,85 @@ body{
     position: sticky;
     top: 0;
     z-index: 5;
-
 }
-.titulo h1{
+.header-icons{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.titulo{
     color: #fff;
     font-weight: bold;
     text-shadow: 1px 4px 2px #000;
     font-size: 1.5rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.contact-dropdown-wrapper{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.dropdown-content{
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 300px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    right: 50%;
+}
+.dropdown-content h3{
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea{
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.contact-form textarea{
+    resize: vertical;
+    height: 80px;
+}
+.contact-form input[type="submit"], .contact-form input[type="reset"]{
+    width: 48%;
+    margin-top: 5px;
+    margin-right: 2%;
+    padding: 10px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: inline-block;
+}
+.contact-form input[type="reset"]{
+    background-color: #e74c3c;
+}
+.contact-form input[type="submit"]:hover{
+    background-color: #279155;
+}
+.contact-form input[type="reset"]:hover{
+    background-color: #c0392b;
 }
 .icon{
     color: white;
     cursor: pointer;
     transition: trasnform 0.2s;
     font-size: 30px;
+    text-decoration: none;
 }
 .cart-icon-container{
     position: relative;
@@ -109,6 +175,41 @@ body{
     font-weight: bold;
     color: #f39c12;
     margin-bottom: 15px;
+}
+.rating-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+/*estilo basico para o icone*/
+.star-icon {
+    font-family: 'Material Symbols Outlined';
+    font-size: 1.2rem;
+    padding: 0 1px;
+    line-height: 1;
+    overflow: hidden;
+    font-variation-settings: 'FILL' 0, 'wght' 400;
+}
+/*estilo para as estrelas cheias e meias*/
+.rating-stars .star-icon.full {
+    color: #f39c12;
+    font-variation-settings: 'FILL' 1, 'wght' 400;
+}
+.rating-stars .star-icon.half {
+    color: #f39c12;
+}
+/*estilo par as estrelas vazias*/
+.rating-stars .star-icon.empty{
+    color: #ccc;
+    font-variation-settings: 'FILL' 0, 'wght' 400;
+}
+/*estilo para o numero da avaliacao*/
+.rating-number {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+    margin-left: 5px;
 }
 /*Botoes*/
 .btn-comprar, .btn-checkout{

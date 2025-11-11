@@ -11,6 +11,34 @@ const cartCountSpan = document.getElementById('cart-count');
 const checkoutBtn = document.getElementById('checkout-btn');
 const qrCodeArea = document.getElementById('qr-code-area');
 const closeQrBtn = document.getElementById('close-qr-btn');
+const openContactBtn = document.getElementById('open-contact-btn');
+const contactDropdown = document.getElementById('contact-dropdown');
+
+//--funcao para encaminhar o contato e as duvidas
+
+function sendctn(event){
+    event.preventDefault();
+    event.target.reset(); //reseta o campo de informacoes apos o envio
+    alert("Informações enviadas com sucesso! Entraremos em contato em breve.")
+    contactDropdown.style.display = 'none';
+}
+
+//Funcao para o dropdown de contato
+openContactBtn.addEventListener('click', ()=>{
+    if (contactDropdown.style.display === 'block'){
+        contactDropdown.style.display = 'none';
+    } else {
+        cartModal.style.display = 'none';
+        contactDropdown.style.display = 'block';
+    }
+});
+
+//fecha o dropdown do contato ao clicar fora dele
+window.addEventListener('click', (e) => {
+    if (!openContactBtn.contains(e.target) && !contactDropdown.contains(e.target) && contactDropdown.style.display === 'block') {
+        contactDropdown.style.display = 'none';
+    }
+});
 
 // --- funcoes do carrinho ---
 
@@ -144,6 +172,32 @@ function setupProductControls(produtos) {
 }
 
 /**
+ * gera os icones de estrela baseados na nota do rating
+ * @param {number rating} - o valor da avaliacao
+ * @returns {string} - uma string html com icone de estrela
+ */
+function renderStars(rating){
+    //arredonda o para o valor mais proximo
+    const roundedRating = Math.round(rating * 2) / 2;
+    let starsHtml = '';
+
+    //gera estrelas completas e meias estrelas
+    for (let i = 1; i <= 5; i++){
+        if (roundedRating >= i) {
+            //estrela cheia
+            starsHtml += '<span class="material-symbols-outlined star-icon full">star</span>';
+        } else if (roundedRating > i - 1 && roundedRating < i) {
+            //meia estrela
+            starsHtml += '<span class="material-symbols-outlined star-icon half">star_half</span>';
+        } else {
+            //estrela vazia - utilizo a estrela cheia cinza
+            starsHtml += '<span class="material-symbols-outlined star-icon empty">star_border</span>';
+        }
+    }
+    //retorna as estrelas e o numero formatado
+    return `${starsHtml} <span class="rating-number">(${rating.toFixed(1)})</span>`;
+}
+/**
  * REESTRUTURACAO: busca os dados da API e monta os cards.
  */
 function fetchAndRenderProducts() {
@@ -174,7 +228,7 @@ function fetchAndRenderProducts() {
                         <h2>${produto.title}</h2>
                         <p>${produto.description}</p>
                         <div class="price">Preço: R$ ${precoFormatado}</div>
-                        <div class="rating">Ranking: ${produto.rating}</div>
+                        <div class="rating-stars">${renderStars(produto.rating)}</div>
                         <button class="btn-comprar" data-id="${produto.id}" data-title="${produto.title}" data-price="${produto.price}" data-thumbnail="${produto.thumbnail}">Comprar</button>
                     </div>`;
             }

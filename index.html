@@ -10,15 +10,29 @@
 <body>
     <!--estrutura do cabecalho-->
     <header class="header">
-        <span class="material-symbols-outlined icon">home</span>
+        <a class="material-symbols-outlined icon" href="#">home</a>
         <div class="titulo">
-            <h1>Varejos ltda.</h1>
+            <h1>BAZAR</h1>
         </div>
-        <div class="cart-icon-container" id="open-cart-btn">
-            <span class="material-symbols-outlined">shopping_cart</span>
-            <span id="cart-count" class="cart-badge">0</span>
+        <div class="header-icons">
+            <div class="contact-dropdown-wrapper">
+                <span class="material-symbols-outlined icon" id="open-contact-btn">call</span>
+                <div class="dropdown-content" id="contact-dropdown">
+                    <h3>Encaminhe sua dúvida</h3>
+                    <form onsubmit="sendctn(event)" class="contact-form">
+                        <input type="text" placeholder="Seu nome completo" required>
+                        <input type="email" placeholder="Seu email" required>
+                        <textarea placeholder="Digite aqui" required></textarea>
+                        <input type="submit" value="Enviar">
+                        <input type="reset" value="Limpar">
+                    </form>
+                </div>
+            </div>
+            <div class="cart-icon-container" id="open-cart-btn">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span id="cart-count" class="cart-badge">0</span>
+            </div>
         </div>
-        
     </header>
     <section class="card-container" id="produto-card">
     </section>
