@@ -16,6 +16,15 @@
     const qrCodeDiv = document.getElementById('qrcode-image');
     const pixPayloadCode = document.getElementById('pix-payload-code');
     const MOCK_PIX_PAYLOAD = "00020126330014BR.GOV.BCB.PIX01111234567890152040000530398654041.005802BR5925SEU TUDOJA LTDA6008BRASILIA62070503***6304E6BF";
+    const productDetailModal = document.getElementById('product-detail-modal');
+    const closeDetailBtn = document.querySelector('.detail-close-btn');
+    const detailAddToCartBtn = document.getElementById('detail-add-to-cart-btn');
+    const qtyMinusBtn = document.getElementById('qty-minus');
+    const qtyPlusBtn = document.getElementById('qty-plus');
+    const qtyInput = document.getElementById('detail-quantity');
+
+    let map = null;
+    let currentProductDetail = null;
 
     //--funcao para encaminhar o contato e as duvidas
 
@@ -161,14 +170,7 @@
                 const produtoData = produtos.find(p => p.id === id);
                 
                 if (produtoData) {
-                    // prepara o objeto do produto com as propriedades necessarias
-                    const productToAdd = {
-                        id: produtoData.id,
-                        title: produtoData.title,
-                        price: produtoData.price,
-                        thumbnail: produtoData.thumbnail
-                    };
-                    addItemToCart(productToAdd);
+                    openProductDetailModal(produtoData);
                 }
             });
         });
@@ -319,7 +321,7 @@
         const initialLng = -46.633308;
         const zoomLevel = 13;
 
-        const map = L.map('mapid').setView([initialLat, initialLng], zoomLevel);
+        map = L.map('mapid').setView([initialLat, initialLng], zoomLevel)
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&&copy; OpenStreetMap contributors'}).addTo(map);
 
@@ -328,9 +330,85 @@
             .openPopup();
 
             setTimeout(() => {
-                map.invalidateSize();
+                if (map) map.invalidateSize();
             }, 300);
     }
+
+    /**
+     * Abre o modal de detalhes preenchendo as informacoes do produto
+     * @param {Object} product - o objeto de dados completo do produto
+     */
+    function openProductDetailModal(product) {
+        //armazena o produto
+        currentProductDetail = product;
+
+        //preenche os dados visuais
+        document.getElementById('detail-image').src = product.thumbnail;
+        document.getElementById('detail-title').textContent = product.title;
+        document.getElementById('detail-price').textContent = `R$ ${product.price.toFixed(2)}`;
+        document.getElementById('detail-description').textContent = product.description;
+        document.getElementById('detail-stock').textContent = `Em Estoque: ${product.stock} unidades`;
+
+        //mostra as avaliacoes
+        document.getElementById('detail-rating').innerHTML = renderStars(product.rating);
+        document.getElementById('detail-reviews').innerHTML = `<p><strong>${product.reviews ? product.reviews.length : '0'} Avaliações</strong></p>
+        <p style="font-size: 0.9rem; color: #777;">*Nenhuma avaliação até o momento.</p>`;
+        //reseta a quantidade
+        qtyInput.value = 1;
+
+        //abre o modal
+        productDetailModal.style.display = 'block';
+        // Garante que o modal do carrinho esteja fechado
+        cartModal.style.display = 'none';
+    }
+        qtyPlusBtn.addEventListener('click', () => {
+            let currentQty = parseInt(qtyInput.value);
+            // Adiciona o limite máximo de estoque se a informação estiver disponível
+            const maxStock = currentProductDetail ? currentProductDetail.stock : Infinity;
+            if (currentQty < 99 && currentQty < maxStock) {
+                qtyInput.value = currentQty + 1;
+            }
+        });
+        qtyMinusBtn.addEventListener('click', () => {
+            let currentQty = parseInt(qtyInput.value);
+            if (currentQty > 1) {
+                qtyInput.value = currentQty - 1;
+            }
+        });
+        //Adiciona ao Carrinho (dentro do Modal)
+        detailAddToCartBtn.addEventListener('click', () => {
+            if (currentProductDetail) {
+                const quantityToAdd = parseInt(qtyInput.value);
+        
+                // Adiciona a quantidade selecionada ao carrinho
+                for(let i = 0; i < quantityToAdd; i++) {
+                    const productToAdd = {
+                        id: currentProductDetail.id,
+                        title: currentProductDetail.title,
+                        price: currentProductDetail.price,
+                        thumbnail: currentProductDetail.thumbnail
+                    };
+                    addItemToCart(productToAdd);
+                }
+        
+                // Fecha o modal de detalhes
+                productDetailModal.style.display = 'none';
+            }
+        });
+
+    // Fechar Modal de Detalhes
+    closeDetailBtn.addEventListener('click', () => {
+        productDetailModal.style.display = 'none';
+    });
+
+    // Fechar Modal de Detalhes ao clicar fora
+    window.addEventListener('click', (e) => {
+        // Adiciona esta condição
+        if (e.target === productDetailModal) {
+            productDetailModal.style.display = 'none';
+        }
+    });
+
     // --- INICIALIZAÇÃO ---
     document.addEventListener('DOMContentLoaded', () => {
         fetchAndRenderProducts(); // Carrega os produtos da API

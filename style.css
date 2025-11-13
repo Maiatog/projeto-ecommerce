@@ -122,6 +122,100 @@ body{
     font-weight: bold;
     line-height: 1;
 }
+/* Estilo para o Modal de Detalhes do Produto */
+.product-detail-content {
+    max-width: 800px; /* Maior que o modal do carrinho */
+    margin: 5% auto;
+}
+.detail-header-info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+.detail-img {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    flex-shrink: 0;
+}
+.detail-main-text {
+    flex-grow: 1;
+}
+.detail-section h3 {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    color: #333;
+}
+.quantity-control-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+.quantity-stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.btn-qty-control {
+    background: #f0f0f0;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background 0.2s;
+}
+.btn-qty-control:hover {
+    background: #ddd;
+}
+.quantity-stepper input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    outline: none;
+    padding: 8px 0;
+    font-size: 1rem;
+}
+#detail-add-to-cart-btn {
+    width: auto;
+    padding: 10px 30px;
+    margin-top: 0;
+}
+/* Ajustes para responsividade */
+@media (max-width: 650px) {
+    .product-detail-content {
+        width: 95%;
+        margin: 5% auto;
+    }
+    .detail-header-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .detail-img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+    }
+    .quantity-control-area {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    #detail-add-to-cart-btn {
+        width: 100%;
+    }
+}
 #produto-card{
     display: flex;
     flex-wrap: wrap;

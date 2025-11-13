@@ -48,16 +48,57 @@
             <div class="cart-total-info">
                 <strong>Total: R$</strong><span id="cart-total">0.00</span>
             </div>
-            <button id="checkout-btn" class="btn-checkout">Finalizar Compra</button>
+            <button id="checkout-btn" class="btn-checkout">Finalizagitr Compra</button>
             <div id="qr-code-area" style="display: none; margin-top: 20px; text-align: center;">
                 <h4 style="color: #27ae60;">Escaneia para Pagar (Simulação PIX)</h4>
-                <div id="qrcode-image" style="margin: 15px auto;"></div>
+                <div id="qrcode-image" style="margin: 15px auto; width: fit-content;"></div>
                 <p>Código Pix Copia e Cola</p>
                 <p id="pix-payload-code" style="font-weight: bold; overflow-wrap: break-word; font-size: 0.9rem;">Aguarde...</p>
                 <button id="close-qr-btn" class="btn-comprar">Fechar</button>
             </div>
         </div>
     </div> 
+    <div id="product-detail-modal" class="modal">
+        <div class="modal-content product-detail-content">
+            <span class="close-btn detail-close-btn">&times;</span>
+            
+            <div id="product-detail-info">
+                <div class="detail-header-info">
+                    <img id="detail-image" src="" alt="Imagem do Produto" class="detail-img">
+                    <div class="detail-main-text">
+                        <h2 id="detail-title">Nome do Produto</h2>
+                        <div id="detail-price" class="price" style="font-size: 1.5rem; margin-bottom: 15px;">R$ 0.00</div>
+                        <div id="detail-rating" class="rating-stars" style="margin-bottom: 20px;"></div>
+                        <p id="detail-stock" style="font-style: italic; color: #555;"></p>
+                    </div>
+                </div>
+
+                <div class="quantity-control-area">
+                    <label for="detail-quantity">Quantidade:</label>
+                    <div class="quantity-stepper">
+                        <button id="qty-minus" class="btn-qty-control">-</button>
+                        <input type="number" id="detail-quantity" value="1" min="1" max="99" readonly>
+                        <button id="qty-plus" class="btn-qty-control">+</button>
+                    </div>
+                    <button id="detail-add-to-cart-btn" class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <hr>
+
+                <div class="detail-section">
+                    <h3>Descrição do Produto</h3>
+                    <p id="detail-description"></p>
+                </div>
+
+                <div class="detail-section" style="margin-top: 20px;">
+                    <h3>Avaliações</h3>
+                    <div id="detail-reviews">
+                        <p style="color: #777;">Nenhuma avaliação carregada para este produto (simulação).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <footer class="footer">
         <div class="footer-content-wrapper">
             <section class="map-section">
