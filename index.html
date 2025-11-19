@@ -1,117 +1,198 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ecommerce</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" >
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAo9T0Xqg9rXlW8h9R7v9n9L4s/vY/5S1pC3H7pE=" crossorigin="">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TudoJá — Ecommerce</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="TudoJá — loja de demonstração. Produtos, carrinho, pagamento simulado (PIX) e mapa.">
 </head>
 <body>
-    <!--estrutura do cabecalho-->
-    <header class="header">
-        <a class="bi bi-house icon" href="#"></a>
-        <div class="titulo">
-            <h1>TudoJá</h1>
-        </div>
-        <div class="header-icons">
-            <div class="contact-dropdown-wrapper">
-                <span class="bi bi-telephone icon" id="open-contact-btn"></span>
-                <div class="dropdown-content" id="contact-dropdown">
-                    <h3>Encaminhe sua dúvida</h3>
-                    <form onsubmit="sendctn(event)" class="contact-form">
-                        <input type="text" placeholder="Seu nome completo" required>
-                        <input type="email" placeholder="Seu email" required>
-                        <textarea placeholder="Digite aqui" required></textarea>
-                        <input type="submit" value="Enviar">
-                        <input type="reset" value="Limpar">
-                    </form>
-                </div>
-            </div>
-            <div class="cart-icon-container" id="open-cart-btn">
-                <span class="bi bi-cart icon"></span>
-                <span id="cart-count" class="cart-badge"></span>
-            </div>
-        </div>
-    </header>
-    <section class="card-container" id="produto-card">
-    </section>
-    <div id="cart-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h3>Seu Carrinho</h3>
-            <div id="cart-items-list" class="cart-items-list">
-            </div>
-            <div class="cart-total-info">
-                <strong>Total: R$</strong><span id="cart-total">0.00</span>
-            </div>
-            <button id="checkout-btn" class="btn-checkout">Finalizagitr Compra</button>
-            <div id="qr-code-area" style="display: none; margin-top: 20px; text-align: center;">
-                <h4 style="color: #27ae60;">Escaneia para Pagar (Simulação PIX)</h4>
-                <div id="qrcode-image" style="margin: 15px auto; width: fit-content;"></div>
-                <p>Código Pix Copia e Cola</p>
-                <p id="pix-payload-code" style="font-weight: bold; overflow-wrap: break-word; font-size: 0.9rem;">Aguarde...</p>
-                <button id="close-qr-btn" class="btn-comprar">Fechar</button>
-            </div>
-        </div>
-    </div> 
-    <div id="product-detail-modal" class="modal">
-        <div class="modal-content product-detail-content">
-            <span class="close-btn detail-close-btn">&times;</span>
-            
-            <div id="product-detail-info">
-                <div class="detail-header-info">
-                    <img id="detail-image" src="" alt="Imagem do Produto" class="detail-img">
-                    <div class="detail-main-text">
-                        <h2 id="detail-title">Nome do Produto</h2>
-                        <div id="detail-price" class="price" style="font-size: 1.5rem; margin-bottom: 15px;">R$ 0.00</div>
-                        <div id="detail-rating" class="rating-stars" style="margin-bottom: 20px;"></div>
-                        <p id="detail-stock" style="font-style: italic; color: #555;"></p>
-                    </div>
-                </div>
 
-                <div class="quantity-control-area">
-                    <label for="detail-quantity">Quantidade:</label>
-                    <div class="quantity-stepper">
-                        <button id="qty-minus" class="btn-qty-control">-</button>
-                        <input type="number" id="detail-quantity" value="1" min="1" max="99" readonly>
-                        <button id="qty-plus" class="btn-qty-control">+</button>
-                    </div>
-                    <button id="detail-add-to-cart-btn" class="btn-comprar">Adicionar ao Carrinho</button>
-                </div>
-                
-                <hr>
+  <!-- NAVBAR (Bootstrap) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#" aria-label="Página inicial TudoJá">
+        <i class="bi bi-shop fs-3 me-2"></i>
+        <span class="fw-bold">TudoJá</span>
+      </a>
 
-                <div class="detail-section">
-                    <h3>Descrição do Produto</h3>
-                    <p id="detail-description"></p>
-                </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+              aria-controls="navContent" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-                <div class="detail-section" style="margin-top: 20px;">
-                    <h3>Avaliações</h3>
-                    <div id="detail-reviews">
-                        <p style="color: #777;">Nenhuma avaliação carregada para este produto (simulação).</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item me-3">
+            <button id="open-contact-btn" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#contactModal">
+              <i class="bi bi-telephone me-1"></i>Contato
+            </button>
+          </li>
+          <li class="nav-item">
+            <button id="open-cart-btn" class="btn btn-light position-relative" aria-label="Abrir carrinho">
+              <i class="bi bi-cart-fill"></i>
+              <span id="cart-count" class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
     </div>
-    <footer class="footer">
-        <div class="footer-content-wrapper">
-            <section class="map-section">
-                <h2 style="color: white; text-align: center; margin-bottom: 10px;">Onde Estamos Localizados</h2>
-            <div id="mapid"></div>
-            </section>
-            <div class="copyright-area">
-                <p>Todos direitos reservados</p>
-            </div>
-        </div>
+  </nav>
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow-1">
+    <div class="container my-4">
+
+      <!-- Produtos: grid responsivo -->
+      <section id="produto-card" class="row g-4" aria-live="polite">
+        <!-- cards serão injetados pelo script -->
+      </section>
+
+    </div>
+
+    <!-- Footer com mapa -->
+    <footer class="bg-primary text-white mt-5 py-5">
+      <div class="container">
+        <h2 class="h5 mb-3 text-center">Onde Estamos Localizados</h2>
+        <div id="mapid" style="height: 360px; border-radius: 8px; overflow:hidden;"></div>
+        <div class="text-center mt-3 small opacity-75">© TudoJá — Todos os direitos reservados</div>
+      </div>
     </footer>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
-    <script src="script.js"></script>   
+  </main>
+
+  <!-- MODAL: CARRINHO (Bootstrap) -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="cartModalLabel" class="modal-title">Seu Carrinho</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div id="cart-items-list" class="mb-3">
+            <!-- itens serão injetados -->
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center border-top pt-3">
+            <div>
+              <strong>Total:</strong> R$ <span id="cart-total">0.00</span>
+            </div>
+            <div>
+              <button id="checkout-btn" class="btn btn-success">Finalizar Compra</button>
+            </div>
+          </div>
+
+          <div id="qr-code-area" class="text-center mt-4" style="display:none;">
+            <h6 class="text-success">Escaneie para pagar (Simulação PIX)</h6>
+            <div id="qrcode-image" class="d-inline-block my-2"></div>
+            <p class="small mb-0">Código Pix Copia e Cola</p>
+            <p id="pix-payload-code" class="small fw-bold" style="word-break: break-word;">Aguarde...</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALHE DO PRODUTO (Bootstrap) -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="productDetailLabel" class="modal-title">Detalhes do Produto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-5 text-center">
+              <img id="detail-image" src="" alt="Imagem do produto" class="img-fluid rounded border" style="max-height:360px;object-fit:contain;">
+            </div>
+            <div class="col-md-7">
+              <h3 id="detail-title" class="h5"></h3>
+              <div id="detail-price" class="h4 text-success mb-2"></div>
+              <div id="detail-rating" class="mb-2"></div>
+              <p id="detail-stock" class="text-muted small mb-3"></p>
+
+              <p id="detail-description" class="mb-3"></p>
+
+              <div class="d-flex gap-2 align-items-center mb-3">
+                <label class="me-2 mb-0">Quantidade:</label>
+                <div class="input-group input-group-sm w-auto">
+                  <button id="qty-minus" class="btn btn-outline-secondary" type="button">-</button>
+                  <input id="detail-quantity" type="number" class="form-control text-center" value="1" min="1" max="99" readonly style="width:70px;">
+                  <button id="qty-plus" class="btn btn-outline-secondary" type="button">+</button>
+                </div>
+                <button id="detail-add-to-cart-btn" class="btn btn-success ms-3">Adicionar ao Carrinho</button>
+              </div>
+
+              <hr>
+
+              <h6>Comparativo de Avaliações</h6>
+              <canvas id="ratingComparisonChart" style="width:100%; height:240px;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONTATO -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="contactForm" class="needs-validation" novalidate>
+          <div class="modal-header">
+            <h5 id="contactLabel" class="modal-title">Encaminhe sua dúvida</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-2">
+              <label for="contact-name" class="form-label">Nome completo</label>
+              <input id="contact-name" class="form-control" type="text" required>
+              <div class="invalid-feedback">Informe seu nome.</div>
+            </div>
+
+            <div class="mb-2">
+              <label for="contact-email" class="form-label">E-mail</label>
+              <input id="contact-email" class="form-control" type="email" required>
+              <div class="invalid-feedback">Informe um email válido.</div>
+            </div>
+
+            <div class="mb-2">
+              <label for="contact-message" class="form-label">Mensagem</label>
+              <textarea id="contact-message" class="form-control" rows="5" required></textarea>
+              <div class="invalid-feedback">Digite sua dúvida.</div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="reset" class="btn btn-outline-danger">Limpar</button>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
